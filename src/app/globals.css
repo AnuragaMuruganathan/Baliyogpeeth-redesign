@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Brand tokens carried over from the original baliyogpeeth.com theme */
+@theme {
+  --color-primary-50: #fdf4f3;
+  --color-primary-100: #fde5e3;
+  --color-primary-200: #fbd1cd;
+  --color-primary-300: #f8afa9;
+  --color-primary-400: #f17e74;
+  /* 500+ are text/button shades: #c0433a is 5.1:1 on white and 4.6:1 on cream (WCAG AA).
+     Keep the lighter brand coral (400) for decoration only. */
+  --color-primary-500: #c0433a;
+  --color-primary-600: #a5372f;
+  --color-primary-700: #8c2e27;
+  --color-primary-800: #742720;
+  --color-primary-900: #5e211b;
+  --color-primary: #c0433a;
+  --color-cream: #f5f3ef;
+  --color-ink: #57534d;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #117a3e; /* white text passes AA on this; the brand green does not */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-primary: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+  --font-secondary: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
+  --font-delius: var(--font-delius-face), cursive;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-fade: fade 0.6s ease-out both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-secondary);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+}
+
+@layer components {
+  .container-x {
+    width: 100%;
+    max-width: 88rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .container-x { padding-inline: 1.5rem; }
+  }
+
+  /* Tight, consistent rhythm between sections */
+  .section {
+    padding-block: 2.75rem;
+  }
+  @media (min-width: 1024px) {
+    .section { padding-block: 3.5rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.625rem 1.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: 0.875rem;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--color-primary-500);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--color-primary-600); }
+  .btn-outline {
+    border: 2px solid var(--color-primary-500);
+    color: var(--color-primary-500);
+  }
+  .btn-outline:hover { background: var(--color-primary-500); color: #fff; }
+  .btn-white {
+    background: #fff;
+    color: var(--color-primary-500);
+  }
+  .btn-white:hover { background: var(--color-primary-50); }
+
+  /* Decorative only: kept in the gutter on large screens and faded towards the content */
+  .bg-mandala {
+    display: none;
+    background-image: url("/images/bg/bg-mandala-2.svg");
+    background-repeat: repeat-y;
+    background-size: 14rem auto;
+  }
+  @media (min-width: 1280px) {
+    .bg-mandala { display: block; }
+  }
+  .bg-mandala-fade-l { mask-image: linear-gradient(to right, #000 20%, transparent 85%); }
+  .bg-mandala-fade-r { mask-image: linear-gradient(to left, #000 20%, transparent 85%); }
+  .bg-topo {
+    background-image: url("/images/bg/cartographer.png");
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  /* Blog post body: migrated WordPress HTML, limited to p, h2–h4, lists, strong/em, links */
+  .article {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .article > * + * { margin-top: 1.1em; }
+  .article h2, .article h3, .article h4 {
+    color: var(--color-stone-800);
+    font-weight: 600;
+    line-height: 1.3;
+    scroll-margin-top: 6rem;
+  }
+  .article h2 { margin-top: 2.2em; font-size: 1.5rem; }
+  .article h3 { margin-top: 1.8em; font-size: 1.2rem; }
+  .article h4 { margin-top: 1.5em; font-size: 1.05rem; }
+  .article strong { color: var(--color-stone-800); font-weight: 700; }
+  .article a {
+    color: var(--color-primary-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .article a:hover { color: var(--color-primary-800); }
+  .article ul, .article ol { padding-left: 1.4em; }
+  .article ul { list-style: disc; }
+  .article ol { list-style: decimal; }
+  .article li + li { margin-top: 0.4em; }
+  .article li::marker { color: var(--color-primary-500); }
+  .article blockquote {
+    border-left: 4px solid var(--color-primary-300);
+    padding-left: 1rem;
+    font-style: italic;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
