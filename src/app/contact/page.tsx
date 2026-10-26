@@ -17,7 +17,7 @@ const cardIcons = [Phone, Mail, MapPin];
 export default function ContactPage() {
   return (
     <>
-      <PageBanner title="Contact Us" image="/images/excursions/nature-walk-in-bali.jpg" />
+      <PageBanner title="Contact Us" image="/images/gallery/gallery-04.jpg" />
 
       <section className="section">
         <div className="container-x grid gap-6 lg:grid-cols-[1fr_1.4fr] lg:gap-10">

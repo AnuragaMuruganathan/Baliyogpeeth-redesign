@@ -49,7 +49,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   return (
     <>
       {/* Featured images have the title baked in, so they are shown uncropped in the article, not as the banner. */}
-      <PageBanner title={post.title} parent={{ label: "Blog", href: "/blog" }} />
+      <PageBanner title={post.title} />
 
       <article className="section bg-white">
         <div className="container-x">

@@ -6,11 +6,13 @@ import type { Course } from "@/data/courses";
 export default function CourseHero({ course }: { course: Course }) {
   const lowest = course.priceFrom;
   return (
-    <section className="relative overflow-hidden bg-cream">
+    // On lg the hero is one screen tall below the header (7rem); the card photo flexes to absorb the difference.
+    <section className="relative overflow-hidden bg-cream lg:flex lg:min-h-[calc(100svh-7rem)] lg:items-center">
       <div aria-hidden className="bg-mandala bg-mandala-fade-r pointer-events-none absolute -left-52 top-0 h-full w-72 opacity-15" />
-      <div className="container-x relative grid gap-6 py-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-10 lg:py-12">
+      <div className="container-x relative grid w-full gap-6 py-8 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:gap-10">
         <div>
-          <Image src="/images/brand/divider-1-s.svg" alt="" width={190} height={42} className="mb-2 h-8 w-auto" />
+          {/* Short laptop screens (≤720px tall): drop the divider and tighten gaps so the hero still fits. */}
+          <Image src="/images/brand/divider-1-s.svg" alt="" width={190} height={42} className="mb-2 h-8 w-auto lg:[@media(max-height:45rem)]:hidden" />
           <h1 className="text-3xl font-semibold leading-tight text-primary sm:text-4xl lg:text-5xl">
             {course.title}
           </h1>
@@ -20,7 +22,7 @@ export default function CourseHero({ course }: { course: Course }) {
               {p}
             </p>
           ))}
-          <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          <ul className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:[@media(max-height:45rem)]:mt-3">
             {course.highlights.map((h) => (
               <li key={h} className="flex items-start gap-2 font-semibold text-stone-700">
                 <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary-500" aria-hidden />
@@ -28,14 +30,15 @@ export default function CourseHero({ course }: { course: Course }) {
               </li>
             ))}
           </ul>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 lg:[@media(max-height:45rem)]:mt-4">
             <Link href={`/book?course=${course.slug}`} className="btn btn-primary">Book now</Link>
             {course.dates.length > 0 && <a href="#dates" className="btn btn-outline">Upcoming dates</a>}
           </div>
         </div>
 
-        <aside className="overflow-hidden rounded-xl bg-white shadow-xl ring-1 ring-stone-200">
-          <div className="relative aspect-[16/10]">
+        {/* Height = screen minus header (7rem) and the section's py-8 (4rem), capped so it doesn't tower on tall screens. */}
+        <aside className="overflow-hidden rounded-xl bg-white shadow-xl ring-1 ring-stone-200 lg:flex lg:h-[calc(100svh-11rem)] lg:max-h-[40rem] lg:min-h-[28rem] lg:flex-col">
+          <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1">
             <Image src={course.heroImage} alt={course.title} fill priority sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             <span className="absolute bottom-3 left-3 rounded bg-primary-500 px-3 py-1 text-sm font-extrabold uppercase text-white shadow">
               Yoga Alliance Certified

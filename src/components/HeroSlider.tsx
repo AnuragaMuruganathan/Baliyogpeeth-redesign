@@ -2,16 +2,14 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 type Props = { slides: string[]; alt: string; children?: ReactNode };
 
 /** Full-bleed photo carousel with the page headline and CTAs layered on top. */
 export default function HeroSlider({ slides, alt, children }: Props) {
   const [i, setI] = useState(0);
-  // Hover/focus pauses temporarily; the button pauses until pressed again.
+  // Hover/focus pauses the slideshow.
   const [held, setHeld] = useState(false);
-  const [stopped, setStopped] = useState(false);
   const [reduced, setReduced] = useState(false);
   const go = useCallback((n: number) => setI((n + slides.length) % slides.length), [slides.length]);
 
@@ -23,7 +21,7 @@ export default function HeroSlider({ slides, alt, children }: Props) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const playing = !held && !stopped && !reduced;
+  const playing = !held && !reduced;
   useEffect(() => {
     if (!playing) return;
     const t = setTimeout(() => go(i + 1), 6000);
@@ -32,7 +30,9 @@ export default function HeroSlider({ slides, alt, children }: Props) {
 
   return (
     <section
-      className="group relative isolate flex min-h-[26rem] items-end overflow-hidden bg-stone-900 sm:min-h-[30rem] lg:h-[min(72vh,44rem)]"
+      // Fill the viewport below the sticky header (4rem; 7rem on lg with the contact bar),
+      // minus the mobile bottom bar (3.75rem + safe area) that the layout reserves below lg.
+      className="group relative isolate flex h-[calc(100svh-7.75rem-env(safe-area-inset-bottom))] min-h-[26rem] items-end overflow-hidden bg-stone-900 lg:h-[calc(100svh-7rem)] lg:min-h-[32rem]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
@@ -59,38 +59,6 @@ export default function HeroSlider({ slides, alt, children }: Props) {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/10 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/35 lg:to-transparent" />
 
       <div className="container-x w-full pb-16 pt-24 lg:pb-20">{children}</div>
-
-      <div className="absolute bottom-4 right-4 flex items-center gap-2 lg:right-6">
-        <button
-          type="button"
-          onClick={() => go(i - 1)}
-          aria-label="Previous slide"
-          className="grid size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-black/60"
-        >
-          <ChevronLeft className="size-5" />
-        </button>
-        <span className="min-w-12 text-center text-sm font-bold tabular-nums text-white" aria-live="polite">
-          {i + 1} / {slides.length}
-        </span>
-        <button
-          type="button"
-          onClick={() => go(i + 1)}
-          aria-label="Next slide"
-          className="grid size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-black/60"
-        >
-          <ChevronRight className="size-5" />
-        </button>
-        {!reduced && (
-          <button
-            type="button"
-            onClick={() => setStopped((s) => !s)}
-            aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
-            className="grid size-10 place-items-center rounded-full bg-black/40 text-white backdrop-blur transition hover:bg-black/60"
-          >
-            {stopped ? <Play className="size-4 fill-current" /> : <Pause className="size-4 fill-current" />}
-          </button>
-        )}
-      </div>
     </section>
   );
 }

@@ -16,9 +16,11 @@ const statIcon = {
 
 export default function Footer() {
   return (
-    <footer>
+    // On lg the stats and footer fill exactly one screen below the scrolled header (4.5rem),
+    // so the bottom of the page never shows a sliver of the section above.
+    <footer className="flex flex-col lg:min-h-[calc(100svh-4.5rem)]">
       {/* Trust stats */}
-      <div className="border-t border-stone-200 bg-white py-6 lg:py-8">
+      <div className="border-t border-stone-200 bg-white py-6 lg:py-5">
         <ul className="container-x grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6 lg:gap-4">
           {site.stats.map((s) => {
             const icon = statIcon[s.icon as keyof typeof statIcon] ?? statIcon.experience;
@@ -35,14 +37,14 @@ export default function Footer() {
         </ul>
       </div>
 
-      <div className="relative overflow-hidden bg-stone-800 text-white">
+      <div className="relative flex flex-1 flex-col overflow-hidden bg-stone-800 text-white">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[url('/images/bg/bg-mandala-4.svg')] bg-[length:36rem] bg-center opacity-[0.04]"
         />
-        <div className="container-x relative grid gap-8 py-10 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-6 lg:py-0">
+        <div className="container-x relative grid w-full flex-1 gap-8 py-10 lg:grid-cols-[1fr_1.15fr_1fr] lg:gap-6 lg:py-0">
           {/* Contact */}
-          <div className="lg:py-12">
+          <div className="lg:flex lg:flex-col lg:justify-center lg:py-8">
             <h2 className="mb-5 text-xl font-semibold text-primary-300">Contact Details</h2>
             <ul className="space-y-5">
               <li className="flex gap-4">
@@ -70,9 +72,9 @@ export default function Footer() {
           </div>
 
           {/* Brand panel */}
-          <div className="flex flex-col items-center justify-center rounded-3xl bg-stone-700/70 px-6 py-10 text-center lg:rounded-t-none">
-            <Image src="/images/brand/bali-yogpeeth-logo-w.svg" alt={site.name} width={360} height={164} className="h-auto w-56 lg:w-72" />
-            <p className="mt-5 max-w-sm font-semibold leading-relaxed text-stone-200">
+          <div className="flex flex-col items-center justify-center rounded-3xl bg-stone-700/70 px-6 py-10 text-center lg:rounded-t-none lg:py-8">
+            <Image src="/images/brand/bali-yogpeeth-logo-w.svg" alt={site.name} width={360} height={164} className="h-auto w-56 lg:w-64" />
+            <p className="mt-5 max-w-sm font-semibold leading-relaxed text-stone-200 lg:mt-4">
               A Yoga Teacher Training Sanctuary for Seekers ready to transform and flourish into their best selves
             </p>
             <div className="mt-5 flex gap-3">
@@ -95,9 +97,9 @@ export default function Footer() {
           </div>
 
           {/* Courses */}
-          <div className="lg:py-12 lg:text-right">
+          <div className="lg:flex lg:flex-col lg:justify-center lg:py-8 lg:text-right">
             <h2 className="mb-5 text-xl font-semibold text-primary-300">Yoga Teacher Training</h2>
-            <ul className="space-y-4">
+            <ul className="space-y-4 lg:space-y-3">
               {site.footerCourses.map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} className="group block">
@@ -110,20 +112,24 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="container-x relative pb-6 pt-2 lg:pt-8">
-          <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-sm font-semibold text-stone-300">
-            {site.footerTags.map((t) => (
-              <li key={t.label}>
-                <Link href={t.href} className="transition hover:text-white">
-                  {t.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        {/* Links and copyright share one bar on xl so the stats and footer fit a laptop screen;
+            the right padding keeps the copyright clear of the floating WhatsApp button. */}
+        <div className="relative mt-2 bg-stone-700/80 lg:mt-8">
+          <div className="container-x flex flex-col items-center gap-x-6 gap-y-3 py-4 text-sm font-semibold xl:flex-row xl:justify-between xl:pr-24">
+            <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-stone-300">
+              {site.footerTags.map((t) => (
+                <li key={t.label}>
+                  <Link href={t.href} className="transition hover:text-white">
+                    {t.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="text-center">
+              © Copyright 2026 • <span className="text-primary-300">BALI YOGPEETH</span> • All Rights Reserved
+            </p>
+          </div>
         </div>
-        <p className="relative bg-stone-700/80 py-3 text-center text-sm font-semibold">
-          © Copyright 2026 • <span className="text-primary-300">BALI YOGPEETH</span> • All Rights Reserved
-        </p>
       </div>
     </footer>
   );

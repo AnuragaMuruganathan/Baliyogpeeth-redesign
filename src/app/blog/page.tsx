@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   return (
     <>
-      <PageBanner title="Yoga Blog" image="/images/blog/yoga-in-bali.jpg" />
+      {/* Blog cover images carry baked-in headlines, so the banner uses a plain photo. */}
+      <PageBanner title="Yoga Blog" image="/images/gallery/gallery-05.jpg" position="center 30%" />
 
       <section className="section bg-stone-100">
         <div className="container-x">

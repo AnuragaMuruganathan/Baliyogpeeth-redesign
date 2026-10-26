@@ -10,6 +10,7 @@ import TeamSection from "@/components/TeamSection";
 import Testimonials from "@/components/Testimonials";
 import VideoFacade from "@/components/VideoFacade";
 import Faq from "@/components/Faq";
+import { WhatsappIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: { absolute: home.metaTitle },
@@ -249,6 +250,27 @@ export default function HomePage() {
             </summary>
             <Faq items={faqRest} />
           </details>
+        </div>
+      </section>
+
+      {/* Closing call to action */}
+      <section className="relative isolate overflow-hidden bg-stone-900 py-16 text-white lg:py-24">
+        <Image src="/images/bg/bg-bali.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover object-[center_35%]" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/25" />
+        <div className="container-x">
+          <div className="max-w-2xl">
+            <p className="font-extrabold uppercase tracking-wide text-primary-200">Your journey starts here</p>
+            <h2 className="mt-2 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">{home.heroTagline}</h2>
+            <p className="mt-4 max-w-xl text-lg font-semibold text-white/90">
+              New batches start every month, with food and stay included from ${home.courseCards[0].sharedRoom} USD. Message us and we will help you choose the right course.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/book" className="btn btn-primary">Book your spot <ArrowRight className="size-4" aria-hidden /></Link>
+              <a href={site.whatsappHref} target="_blank" rel="noopener noreferrer" className="btn btn-white">
+                <WhatsappIcon width={20} height={20} /> Ask on WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </>
